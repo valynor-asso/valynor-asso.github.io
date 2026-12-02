@@ -48,7 +48,7 @@ Tant qu'un réglage est vide, le site affiche un message d'attente à la place.
 - **Une vidéo** : la mettre sur YouTube (éventuellement en « non répertoriée »), puis ajouter une entrée dans `src/data/conferences.ts` avec son identifiant (ce qui suit `v=` dans l'adresse). Les vidéos ne se chargent qu'au clic, sans cookie.
 - **Les soins de support** : `src/data/association.ts` (liste `SOINS`), à aligner sur les activités réellement financées.
 - **Le bureau** : `src/data/association.ts`, passer `publier: true` une fois les noms validés.
-- **Le logo** : déposer le vrai logo dans `public/logo.png` et remplacer le contenu de `src/components/Logo.astro` par `<img src="/logo.png" alt="Valynor" width={Astro.props.taille ?? 52} />`.
+- **Le logo** : `public/logo.webp` (emblème rond détouré) et `public/logo-complet.jpg` (avec le nom, utilisé pour les partages sur les réseaux sociaux).
 
 Toutes ces modifications peuvent se faire directement sur github.com (icône crayon sur chaque fichier).
 
@@ -65,7 +65,6 @@ Le `.gitignore` bloque déjà les PDF, Word, Excel et ZIP par précaution.
 - [ ] Liste réelle des soins financés
 - [ ] Montants d'exemple de la page Dons
 - [ ] Mention éventuelle de la déductibilité fiscale des dons (uniquement si l'association est d'intérêt général)
-- [ ] Vrai logo
 
 ## Travailler en local (facultatif)
 

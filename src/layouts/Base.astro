@@ -16,7 +16,9 @@ const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWi
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{titrePage}</title>
   <meta name="description" content={description} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:image" content={new URL('/logo-complet.jpg', Astro.site)} />
   <link rel="canonical" href={new URL(chemin, Astro.site)} />
   <meta property="og:title" content={titrePage} />
   <meta property="og:description" content={description} />
