@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import { CONFERENCES } from '../data/conferences';
+const liste = [...CONFERENCES].sort((a, b) => b.date.localeCompare(a.date));
+const fmt = (s: string) => new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base titre="Conférences et vidéos" description="Revoir les conférences et ateliers organisés par l'association Valynor.">
+  <section>
+    <div class="etroit">
+      <span class="surtitre">Conférences</span>
+      <h1>Conférences et vidéos</h1>
+      <p class="intro">Retrouvez les enregistrements de nos conférences et ateliers, à regarder chez vous, à votre rythme.</p>
+    </div>
+  </section>
+  <section class="fond-sauge">
+    <div class="conteneur grille-videos">
+      {liste.map((c) => (
+        <article class="carte">
+          {c.youtube ? <Video id={c.youtube} titre={c.titre} /> : <div class="bientot">Vidéo bientôt disponible</div>}
+          <time>{fmt(c.date)}</time>
+          <h2>{c.titre}</h2>
+          <p class="qui">{c.intervenants}</p>
+          <p>{c.resume}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .grille-videos { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .grille-videos h2 { font-size: 1.6rem; margin-top: .3rem; }
+  time { display: block; margin-top: 1rem; font-size: .9rem; color: var(--sauge); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .qui { color: var(--gris); font-size: 1rem; }
+  .bientot { aspect-ratio: 16/9; border-radius: var(--rayon); background: repeating-linear-gradient(45deg, #f2efe6, #f2efe6 12px, #ebe7da 12px, #ebe7da 24px); display: grid; place-items: center; color: var(--gris); font-style: italic; }
+</style>

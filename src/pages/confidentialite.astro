@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base titre="Confidentialité">
+  <section>
+    <div class="etroit prose">
+      <h1>Politique de confidentialité</h1>
+      <p>Ce site est volontairement sobre : <strong>il ne dépose aucun cookie, ne contient aucun outil de mesure d'audience et ne collecte aucune donnée personnelle</strong>.</p>
+      <h2>Services externes</h2>
+      <ul>
+        <li><strong>Vidéos</strong> : hébergées par YouTube en mode « confidentialité renforcée ». Elles ne se chargent que si vous cliquez sur le bouton de lecture.</li>
+        <li><strong>Dons</strong> : traités par HelloAsso, selon sa propre politique de confidentialité.</li>
+        <li><strong>Rendez-vous</strong> : la réservation s'effectue sur un service externe, selon sa propre politique de confidentialité. Le planning affiché sur ce site ne contient aucune information nominative.</li>
+      </ul>
+      <h2>Vos droits</h2>
+      <p>Pour toute question relative à vos données, écrivez-nous à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Vous pouvez également saisir la CNIL (cnil.fr).</p>
+    </div>
+  </section>
+</Base>

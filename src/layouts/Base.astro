@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { SITE, NAV } from '../config';
+
+interface Props { titre?: string; description?: string; }
+const { titre, description = SITE.description } = Astro.props;
+const titrePage = titre ? `${titre} · ${SITE.nom}` : `${SITE.nom} · Soins de support en cancérologie`;
+const chemin = Astro.url.pathname;
+const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWith(href));
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titrePage}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href={new URL(chemin, Astro.site)} />
+  <meta property="og:title" content={titrePage} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content="fr_FR" />
+  <!-- Sécurité : le navigateur n'autorise que les services listés ici
+       (YouTube sans cookies, HelloAsso, Google Sheets pour le planning). -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.helloasso.com; form-action 'self'; base-uri 'self'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+</head>
+<body>
+  <a class="sr-only" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-in">
+      <a href="/" class="marque" aria-label="Valynor, accueil">
+        <Logo taille={48} />
+        <span>Valynor</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Navigation principale">
+        <ul>
+          {NAV.map((l) => (
+            <li><a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+          <li><a href="/dons/" class="bouton nav-don">Faire un don</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu"><slot /></main>
+
+  <footer class="pied">
+    <div class="conteneur pied-grille">
+      <div>
+        <div class="marque"><Logo taille={40} /><span>Valynor</span></div>
+        <p>Association loi 1901 de soins de support, aux côtés des patients et de leurs proches.</p>
+      </div>
+      <div>
+        <strong>Nous trouver</strong>
+        <p>{SITE.lieu.nom}<br />{SITE.lieu.adresse}<br />{SITE.lieu.ville}</p>
+      </div>
+      <div>
+        <strong>Liens utiles</strong>
+        <ul>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/mentions-legales/">Mentions légales</a></li>
+          <li><a href="/confidentialite/">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="conteneur pied-bas">
+      <p>Ce site ne remplace pas l'avis de votre équipe soignante. En cas d'urgence, appelez le 15.</p>
+      <p>© {new Date().getFullYear()} Valynor · Site sans cookies ni traceurs</p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+    const nav = document.getElementById('nav');
+    btn?.addEventListener('click', () => {
+      const ouvert = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!ouvert));
+      nav?.classList.toggle('ouvert', !ouvert);
+    });
+  </script>
+</body>
+</html>
+
+<style>
+  .entete { background: rgba(251,248,243,.94); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eee6da; }
+  .entete-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+  .marque { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--serif); font-style: italic; font-size: 1.9rem; color: var(--terre); font-weight: 500; }
+  nav ul { list-style: none; display: flex; align-items: center; gap: 1.4rem; margin: 0; padding: 0; }
+  nav a { text-decoration: none; color: var(--encre); font-size: 1rem; }
+  nav a[aria-current='page'] { color: var(--terre); box-shadow: inset 0 -2px 0 var(--or); }
+  nav .nav-don { color: #fff; padding: .55rem 1.2rem; }
+  .menu-btn { display: none; background: none; border: 1.5px solid var(--terre); color: var(--terre); border-radius: 999px; padding: .4rem 1rem; font: inherit; font-size: .95rem; cursor: pointer; }
+  @media (max-width: 960px) {
+    .menu-btn { display: block; }
+    nav { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--creme); border-bottom: 1px solid #eee6da; }
+    nav.ouvert { display: block; }
+    nav ul { flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem 1.5rem; gap: .9rem; }
+  }
+  .pied { background: #3b2f2a; color: #e9e1d6; padding: 3.5rem 0 1.5rem; margin-top: 0; font-size: 1rem; }
+  .pied a { color: #f0d9b8; }
+  .pied .marque { color: #f3e6d6; margin-bottom: .8rem; }
+  .pied strong { display: block; color: #fff; margin-bottom: .5rem; }
+  .pied ul { list-style: none; padding: 0; margin: 0; }
+  .pied-grille { display: grid; gap: 2rem; grid-template-columns: 2fr 1.5fr 1fr; }
+  .pied-bas { border-top: 1px solid #5a4a42; margin-top: 2rem; padding-top: 1.2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-size: .9rem; color: #bfb2a4; }
+  .pied-bas p { margin: 0; }
+  @media (max-width: 760px) { .pied-grille { grid-template-columns: 1fr; } }
+</style>

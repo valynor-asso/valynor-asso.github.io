@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const widget = SITE.helloasso ? SITE.helloasso.replace(/\/$/, '') + '/widget' : '';
+---
+<Base titre="Faire un don" description="Soutenez l'association Valynor et les soins de support offerts aux patients et à leurs proches.">
+  <section>
+    <div class="etroit">
+      <span class="surtitre">Faire un don</span>
+      <h1>Soutenir Valynor</h1>
+      <p class="intro">Grâce à vos dons, Valynor finance des soins de support aux patients atteints d'un cancer et à leurs proches.</p>
+      <div class="grille exemples">
+        <div class="carte"><strong>30 €</strong><p>contribuent à une séance d'activité physique adaptée.</p></div>
+        <div class="carte"><strong>50 €</strong><p>contribuent à une consultation de soutien psychologique.</p></div>
+        <div class="carte"><strong>100 €</strong><p>contribuent à l'organisation d'un atelier ou d'une conférence.</p></div>
+      </div>
+      <p class="petit">Montants donnés à titre d'illustration, à ajuster par l'association.</p>
+    </div>
+  </section>
+  <section class="fond-sauge">
+    <div class="etroit">
+      {widget
+        ? <iframe class="helloasso" src={widget} title="Formulaire de don HelloAsso" loading="lazy"></iframe>
+        : <p class="attente">Le formulaire de don sécurisé (HelloAsso) sera intégré ici dès que la page de l'association sera créée.</p>}
+      <p class="petit">Les paiements sont traités par HelloAsso, plateforme sécurisée dédiée aux associations. Valynor ne voit ni ne conserve vos coordonnées bancaires.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .exemples { margin: 2rem 0 .5rem; }
+  .exemples strong { font-family: var(--serif); font-size: 2.4rem; color: var(--terre); display: block; line-height: 1.1; }
+  .petit { font-size: .92rem; color: var(--gris); }
+  .helloasso { width: 100%; height: 800px; border: 0; border-radius: var(--rayon); background: #fff; }
+</style>

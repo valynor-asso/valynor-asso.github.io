@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const articles = (await getCollection('actualites', (a) => !a.data.brouillon))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base titre="Actualités" description="Les actualités, ateliers et articles de l'association Valynor.">
+  <section>
+    <div class="etroit">
+      <span class="surtitre">Actualités</span>
+      <h1>Actualités</h1>
+      {articles.map((a) => (
+        <article class="item">
+          <time datetime={a.data.date.toISOString()}>{fmt(a.data.date)}</time>
+          <h2><a href={`/actualites/${a.id}/`}>{a.data.titre}</a></h2>
+          <p>{a.data.resume}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .item { padding: 1.8rem 0; border-bottom: 1px solid #e6ddd0; }
+  .item h2 { font-size: 1.9rem; margin: .2rem 0 .4rem; }
+  .item h2 a { text-decoration: none; }
+  time { font-size: .9rem; color: var(--sauge); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+</style>

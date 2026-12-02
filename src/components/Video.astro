@@ -1,0 +1,29 @@
+---
+// Vidéo YouTube chargée seulement au clic (aucun cookie ni requête vers YouTube avant).
+const { id, titre } = Astro.props as { id: string; titre: string };
+---
+<div class="video" data-id={id} data-titre={titre}>
+  <button type="button" aria-label={`Lire la vidéo : ${titre}`} style={`background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`}>
+    <span class="lecture">▶</span>
+  </button>
+  <p class="mention">La vidéo est hébergée par YouTube (mode confidentialité renforcée) et ne se charge qu'au clic.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.video').forEach((v) => {
+    v.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0`;
+      f.title = v.dataset.titre || 'Vidéo';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      v.replaceChildren(f);
+    });
+  });
+</script>
+<style is:global>
+  .video { aspect-ratio: 16/9; border-radius: var(--rayon); overflow: hidden; background: #2f2a27; position: relative; }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+  .video button { width: 100%; height: 100%; border: 0; cursor: pointer; background-size: cover; background-position: center; display: grid; place-items: center; }
+  .video .lecture { width: 4.2rem; height: 4.2rem; border-radius: 50%; background: rgba(162,74,60,.92); color: #fff; font-size: 1.6rem; display: grid; place-items: center; padding-left: .3rem; }
+  .video .mention { position: absolute; bottom: 0; left: 0; right: 0; margin: 0; padding: .4rem .8rem; font-size: .78rem; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); pointer-events: none; }
+</style>

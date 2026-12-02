@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Feuille from '../components/Feuille.astro';
+import { SOINS } from '../data/association';
+---
+<Base titre="Soins de support" description="Soutien psychologique, diététique, activité physique adaptée, art-thérapie, socio-esthétique : les soins de support proposés par Valynor.">
+  <section>
+    <div class="etroit">
+      <span class="surtitre">Soins de support</span>
+      <h1>Prendre soin de soi pendant et après les traitements</h1>
+      <p class="intro">Les soins de support complètent les traitements du cancer. Ils aident à mieux vivre les effets de la maladie, au quotidien, pour les patients comme pour leurs proches.</p>
+    </div>
+  </section>
+  <section class="fond-sauge">
+    <div class="conteneur liste">
+      {SOINS.map((s) => (
+        <article id={s.id} class="carte soin">
+          <span class="icone"><Feuille taille={48} /></span>
+          <div><h2>{s.titre}</h2><p>{s.texte}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section>
+    <div class="etroit" style="text-align:center">
+      <h2>Envie d'en bénéficier ?</h2>
+      <p>Consultez les places disponibles et réservez votre créneau.</p>
+      <a class="bouton" href="/rendez-vous/">Voir le planning</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .liste { display: grid; gap: 1.2rem; }
+  .soin { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; align-items: start; scroll-margin-top: 100px; }
+  .soin h2 { font-size: 1.8rem; }
+  .icone { font-size: 2.4rem; color: var(--or); line-height: 1; }
+</style>

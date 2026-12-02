@@ -1,0 +1,121 @@
+---
+import { SITE } from '../config';
+const source = SITE.planningCsv || '/planning-exemple.csv';
+const exemple = !SITE.planningCsv;
+---
+<div class="planning" data-source={source} data-reservation={SITE.lienReservation}>
+  {exemple && (
+    <p class="attente">Aperçu avec des données d'exemple. Le vrai planning s'affichera dès que le lien de la feuille Google Sheets sera renseigné dans <code>src/config.ts</code>.</p>
+  )}
+  <p class="maj" hidden></p>
+  <div class="legende" aria-hidden="true">
+    <span><i class="pastille libre"></i>Places disponibles</span>
+    <span><i class="pastille peu"></i>Dernières places</span>
+    <span><i class="pastille complet"></i>Complet</span>
+  </div>
+  <div class="jours" aria-live="polite"><p class="chargement">Chargement du planning…</p></div>
+  <noscript><p>Le planning nécessite JavaScript. Vous pouvez réserver directement via le bouton ci-dessus.</p></noscript>
+</div>
+
+<script>
+  type Ligne = { date: Date; horaire: string; activite: string; intervenant: string; places: number };
+
+  function parseCsv(texte: string): string[][] {
+    const lignes: string[][] = []; let ligne: string[] = []; let champ = ''; let guillemets = false;
+    for (let i = 0; i < texte.length; i++) {
+      const c = texte[i];
+      if (guillemets) {
+        if (c === '"' && texte[i + 1] === '"') { champ += '"'; i++; }
+        else if (c === '"') guillemets = false;
+        else champ += c;
+      } else if (c === '"') guillemets = true;
+      else if (c === ',' || c === ';') { ligne.push(champ.trim()); champ = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && texte[i + 1] === '\n') i++;
+        ligne.push(champ.trim()); champ = '';
+        if (ligne.some((x) => x)) lignes.push(ligne);
+        ligne = [];
+      } else champ += c;
+    }
+    ligne.push(champ.trim()); if (ligne.some((x) => x)) lignes.push(ligne);
+    return lignes;
+  }
+
+  function lireDate(s: string): Date | null {
+    let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    return null;
+  }
+
+  const echap = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+  document.querySelectorAll<HTMLElement>('.planning').forEach(async (bloc) => {
+    const zone = bloc.querySelector('.jours')!;
+    const maj = bloc.querySelector<HTMLElement>('.maj')!;
+    const resa = bloc.dataset.reservation || '';
+    try {
+      const rep = await fetch(bloc.dataset.source!, { cache: 'no-store' });
+      if (!rep.ok) throw new Error();
+      const [, ...lignes] = parseCsv(await rep.text());
+      const aujourdhui = new Date(); aujourdhui.setHours(0, 0, 0, 0);
+      const creneaux: Ligne[] = [];
+      for (const l of lignes) {
+        if (/^mise à jour|^mis à jour|^maj/i.test(l[0] || '')) {
+          maj.textContent = `Planning mis à jour le ${l[1]}`; maj.hidden = false; continue;
+        }
+        const date = lireDate(l[0] || '');
+        if (!date || date < aujourdhui) continue;
+        creneaux.push({ date, horaire: l[1] || '', activite: l[2] || '', intervenant: l[3] || '', places: parseInt(l[4] || '0', 10) || 0 });
+      }
+      if (!creneaux.length) { zone.innerHTML = '<p>Aucun créneau à venir pour le moment. Revenez bientôt !</p>'; return; }
+      creneaux.sort((a, b) => a.date.getTime() - b.date.getTime() || a.horaire.localeCompare(b.horaire));
+      const parJour = new Map<string, Ligne[]>();
+      for (const c of creneaux) {
+        const cle = c.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+        parJour.set(cle, [...(parJour.get(cle) || []), c]);
+      }
+      zone.innerHTML = [...parJour].map(([jour, liste]) => `
+        <div class="jour">
+          <h3>${echap(jour.charAt(0).toUpperCase() + jour.slice(1))}</h3>
+          <ul>${liste.map((c) => {
+            const etat = c.places <= 0 ? 'complet' : c.places <= 2 ? 'peu' : 'libre';
+            const txt = c.places <= 0 ? 'Complet' : c.places === 1 ? '1 place' : `${c.places} places`;
+            const bouton = c.places > 0 && resa ? `<a class="bouton petit" href="${echap(resa)}" target="_blank" rel="noopener">Réserver</a>` : '';
+            return `<li class="creneau ${etat}">
+              <span class="heure">${echap(c.horaire)}</span>
+              <span class="quoi"><strong>${echap(c.activite)}</strong>${c.intervenant ? `<small>${echap(c.intervenant)}</small>` : ''}</span>
+              <span class="places"><i class="pastille ${etat}"></i>${txt}</span>
+              ${bouton}
+            </li>`;
+          }).join('')}</ul>
+        </div>`).join('');
+    } catch {
+      zone.innerHTML = '<p class="attente">Le planning est momentanément indisponible. Vous pouvez réserver directement via le lien de prise de rendez-vous.</p>';
+    }
+  });
+</script>
+
+<style is:global>
+  .planning .maj { font-weight: 600; color: var(--gris); }
+  .planning .legende { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: .95rem; color: var(--gris); margin: .5rem 0 1.5rem; }
+  .planning .legende span { display: inline-flex; align-items: center; gap: .4rem; }
+  .pastille { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; }
+  .pastille.libre { background: var(--vert-ok); }
+  .pastille.peu { background: var(--orange); }
+  .pastille.complet { background: #b9b2aa; }
+  .planning .jour { margin-bottom: 1.8rem; }
+  .planning .jour h3 { font-size: 1.45rem; border-bottom: 1px solid #e6ddd0; padding-bottom: .3rem; }
+  .planning ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .creneau { display: grid; grid-template-columns: 7.5rem 1fr auto auto; align-items: center; gap: 1rem; background: #fff; border: 1px solid #ece6dc; border-radius: 14px; padding: .8rem 1.1rem; }
+  .creneau.complet { opacity: .6; }
+  .creneau .heure { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .creneau .quoi small { display: block; color: var(--gris); font-size: .92rem; }
+  .creneau .places { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; font-size: .98rem; }
+  .bouton.petit { padding: .4rem 1rem; font-size: .95rem; }
+  @media (max-width: 640px) {
+    .creneau { grid-template-columns: 1fr auto; }
+    .creneau .quoi { grid-column: 1 / -1; order: -1; }
+  }
+</style>

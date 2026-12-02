@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Planning from '../components/Planning.astro';
+import { SITE } from '../config';
+---
+<Base titre="Prendre rendez-vous" description="Planning des soins de support Valynor et places disponibles.">
+  <section>
+    <div class="etroit">
+      <span class="surtitre">Rendez-vous</span>
+      <h1>Prendre rendez-vous</h1>
+      <p class="intro">Consultez les créneaux à venir et les places restantes, puis réservez en ligne.</p>
+      {SITE.lienReservation
+        ? <p><a class="bouton" href={SITE.lienReservation} target="_blank" rel="noopener">Réserver un créneau</a></p>
+        : <p class="attente">Le lien de réservation en ligne sera bientôt disponible. En attendant : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>}
+    </div>
+  </section>
+  <section class="fond-sauge">
+    <div class="etroit">
+      <h2>Planning des prochains jours</h2>
+      <Planning />
+      <p class="note">Le nombre de places est mis à jour chaque jour et reste indicatif : la disponibilité est confirmée au moment de la réservation.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .note { font-size: .95rem; color: var(--gris); margin-top: 1rem; }
+</style>

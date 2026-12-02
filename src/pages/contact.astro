@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base titre="Contact">
+  <section>
+    <div class="etroit">
+      <span class="surtitre">Contact</span>
+      <h1>Nous contacter</h1>
+      <div class="grille">
+        <div class="carte"><h3>Par courriel</h3><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
+        <div class="carte"><h3>Sur place</h3><p>{SITE.lieu.nom}<br />{SITE.lieu.adresse}<br />{SITE.lieu.ville}</p></div>
+      </div>
+      <p class="encadre" style="margin-top:2rem">Merci de ne pas nous transmettre d'informations médicales par courriel. Pour toute question sur vos traitements, adressez-vous à votre équipe soignante.</p>
+    </div>
+  </section>
+</Base>

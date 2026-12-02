@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { MISSIONS, BUREAU } from '../data/association';
+import { SITE } from '../config';
+---
+<Base titre="L'association" description="Les missions de Valynor, association loi 1901 de soins de support en cancérologie à Saint-Germain-en-Laye.">
+  <section>
+    <div class="etroit">
+      <span class="surtitre">L'association</span>
+      <h1>Qui sommes-nous ?</h1>
+      <p class="intro">Valynor est une association loi 1901 à but non lucratif, créée en août 2023 par des soignants du {SITE.lieu.nom}. Elle a pour but d'améliorer la qualité de vie des personnes touchées par un cancer et de leurs proches.</p>
+    </div>
+  </section>
+  <section class="fond-sauge">
+    <div class="conteneur">
+      <h2>Nos missions</h2>
+      <ol class="missions">
+        {MISSIONS.map((m, i) => (
+          <li class="carte"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{m.titre}</h3><p>{m.texte}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  {BUREAU.publier && (
+    <section>
+      <div class="conteneur">
+        <h2>Le bureau</h2>
+        <div class="grille">
+          {BUREAU.membres.map((p) => (<div class="carte"><span class="surtitre">{p.role}</span><h3>{p.nom}</h3><p>{p.titre}</p></div>))}
+        </div>
+      </div>
+    </section>
+  )}
+  <section>
+    <div class="etroit encadre">
+      <h3>Un lieu de soins partenaire</h3>
+      <p>Nos activités se déroulent au {SITE.lieu.nom}, {SITE.lieu.adresse}, {SITE.lieu.ville}.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .missions { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .num { font-family: var(--serif); font-size: 2.2rem; color: var(--or); line-height: 1; display: block; margin-bottom: .4rem; }
+</style>
