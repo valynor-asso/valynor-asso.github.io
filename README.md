@@ -7,12 +7,12 @@ Aucun cookie, aucun traceur, aucune base de données.
 
 1. **Créer l'organisation GitHub** : sur github.com, cliquer sur votre avatar → *Your organizations* → *New organization* → offre *Free*. Nom suggéré : `valynor-asso`.
 2. **Masquer votre appartenance** : dans l'organisation → *People* → à côté de votre nom, régler la visibilité sur *Private*.
-3. **Créer le dépôt** `site` dans l'organisation (public), puis y déposer le contenu de ce dossier (bouton *uploading an existing file* ou `git push`).
+3. **Créer le dépôt** `valynor-asso.github.io` dans l'organisation (public), puis y déposer le contenu de ce dossier (bouton *uploading an existing file* ou `git push`).
 4. **Activer Pages** : *Settings* → *Pages* → *Source* : **GitHub Actions**. Le site se construit à chaque modification (onglet *Actions*, environ 1 minute).
 5. **Nom de domaine** : acheter `valynor.fr` (ou autre) chez un registraire (OVH, Gandi…), puis :
-   - chez le registraire, ajouter les enregistrements DNS indiqués par GitHub (4 enregistrements `A` vers les IP de GitHub Pages, ou un `CNAME` `www` vers `valynor-asso.github.io`) ;
+   - chez le registraire, ajouter les enregistrements DNS indiqués par GitHub (4 enregistrements `A` vers les IP de GitHub Pages, ou un `CNAME` `www` vers `valynor-asso.github.io`) ; ;
    - dans *Settings* → *Pages* → *Custom domain*, saisir le domaine et cocher **Enforce HTTPS**.
-   - Si vous choisissez un autre domaine, modifier `public/CNAME` et `site` dans `astro.config.mjs`.
+   - Remplacer `site` dans `astro.config.mjs` par l'adresse du domaine.
 
 ## 2. Réglages à compléter — `src/config.ts`
 
