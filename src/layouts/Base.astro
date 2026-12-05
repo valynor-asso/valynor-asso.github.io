@@ -31,6 +31,7 @@ const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWi
 </head>
 <body>
   <a class="sr-only" href="#contenu">Aller au contenu</a>
+  <div id="annonce" class="annonce" hidden role="status"></div>
   <header class="entete">
     <div class="conteneur entete-in">
       <a href="/" class="marque" aria-label="Valynor, accueil">
@@ -77,6 +78,16 @@ const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWi
   </footer>
 
   <script>
+    import { lireInfos, echap } from '../scripts/feuille';
+    lireInfos().then((infos) => {
+      const message = (infos["message d'annonce"] || '').trim();
+      if (!message) return;
+      const lien = (infos["lien de l'annonce"] || '').trim();
+      const zone = document.getElementById('annonce')!;
+      const lienSur = /^https?:\/\//.test(lien) || lien.startsWith('/') ? lien : '';
+      zone.innerHTML = `<div class="conteneur">${echap(message)}${lienSur ? ` <a href="${echap(lienSur)}">En savoir plus</a>` : ''}</div>`;
+      zone.hidden = false;
+    });
     const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
     const nav = document.getElementById('nav');
     btn?.addEventListener('click', () => {
@@ -89,6 +100,8 @@ const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWi
 </html>
 
 <style>
+  .annonce { background: var(--terre); color: #fff; font-size: 1rem; padding: .6rem 0; text-align: center; }
+  .annonce :global(a) { color: #fff; font-weight: 600; }
   .entete { background: rgba(251,248,243,.94); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eee6da; }
   .entete-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
   .marque { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--serif); font-style: italic; font-size: 1.9rem; color: var(--terre); font-weight: 500; }

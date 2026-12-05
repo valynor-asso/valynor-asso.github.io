@@ -11,6 +11,7 @@ const { id, titre } = Astro.props as { id: string; titre: string };
 <script>
   document.querySelectorAll<HTMLElement>('.video').forEach((v) => {
     v.querySelector('button')?.addEventListener('click', () => {
+      if (!v.isConnected || v.querySelector('iframe')) return;
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0`;
       f.title = v.dataset.titre || 'Vidéo';

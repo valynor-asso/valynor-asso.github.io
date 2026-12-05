@@ -14,7 +14,8 @@ const fmt = (s: string) => new Date(s).toLocaleDateString('fr-FR', { day: 'numer
     </div>
   </section>
   <section class="fond-sauge">
-    <div class="conteneur grille-videos">
+    <!-- Contenu de secours ; remplacé par l'onglet « Vidéos » de la feuille Google Sheets dès qu'elle répond. -->
+    <div class="conteneur grille-videos" id="liste-videos">
       {liste.map((c) => (
         <article class="carte">
           {c.youtube ? <Video id={c.youtube} titre={c.titre} /> : <div class="bientot">Vidéo bientôt disponible</div>}
@@ -27,10 +28,51 @@ const fmt = (s: string) => new Date(s).toLocaleDateString('fr-FR', { day: 'numer
     </div>
   </section>
 </Base>
-<style>
+
+<script>
+  import { lireOnglet, lireDate, echap, idYoutube } from '../scripts/feuille';
+  const zone = document.getElementById('liste-videos')!;
+
+  // Lecture d'une vidéo au clic (y compris pour les cartes ajoutées depuis la feuille)
+  zone.addEventListener('click', (e) => {
+    const bouton = (e.target as HTMLElement).closest('.video button');
+    if (!bouton) return;
+    const v = bouton.closest<HTMLElement>('.video')!;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0`;
+    f.title = v.dataset.titre || 'Vidéo';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    v.replaceChildren(f);
+  }, true);
+
+  const p = lireOnglet('Vidéos');
+  p?.then((lignes) => {
+    const videos = lignes
+      .map((l) => ({ date: lireDate(l[0] || ''), titre: l[1] || '', qui: l[2] || '', id: idYoutube(l[3] || ''), resume: l[4] || '' }))
+      .filter((v) => v.titre)
+      .sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0));
+    if (!videos.length) return;
+    zone.innerHTML = videos.map((v) => `
+      <article class="carte">
+        ${v.id
+          ? `<div class="video" data-id="${echap(v.id)}" data-titre="${echap(v.titre)}">
+               <button type="button" aria-label="Lire la vidéo : ${echap(v.titre)}" style="background-image:url(https://i.ytimg.com/vi/${echap(v.id)}/hqdefault.jpg)"><span class="lecture">▶</span></button>
+               <p class="mention">La vidéo est hébergée par YouTube (mode confidentialité renforcée) et ne se charge qu'au clic.</p>
+             </div>`
+          : '<div class="bientot">Vidéo bientôt disponible</div>'}
+        ${v.date ? `<time>${v.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</time>` : ''}
+        <h2>${echap(v.titre)}</h2>
+        ${v.qui ? `<p class="qui">${echap(v.qui)}</p>` : ''}
+        ${v.resume ? `<p>${echap(v.resume)}</p>` : ''}
+      </article>`).join('');
+  }).catch(() => { /* on garde le contenu de secours */ });
+</script>
+
+<style is:global>
   .grille-videos { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
   .grille-videos h2 { font-size: 1.6rem; margin-top: .3rem; }
-  time { display: block; margin-top: 1rem; font-size: .9rem; color: var(--sauge); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-  .qui { color: var(--gris); font-size: 1rem; }
+  .grille-videos time { display: block; margin-top: 1rem; font-size: .9rem; color: var(--sauge); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .grille-videos .qui { color: var(--gris); font-size: 1rem; }
   .bientot { aspect-ratio: 16/9; border-radius: var(--rayon); background: repeating-linear-gradient(45deg, #f2efe6, #f2efe6 12px, #ebe7da 12px, #ebe7da 24px); display: grid; place-items: center; color: var(--gris); font-style: italic; }
 </style>

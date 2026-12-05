@@ -20,32 +20,27 @@ Aucun cookie, aucun traceur, aucune base de données.
 |---|---|
 | `email` | Adresse de contact publique (à confirmer) |
 | `lienReservation` | Lien de l'outil de prise de rendez-vous |
-| `planningCsv` | Lien CSV de la feuille Google Sheets (voir § 3) |
+| `feuilleGoogle` | Identifiant de la feuille Google Sheets (voir § 3) |
 | `helloasso` | Adresse du formulaire de don HelloAsso |
 
 Tant qu'un réglage est vide, le site affiche un message d'attente à la place.
 
-## 3. Le planning des rendez-vous (Google Sheets)
+## 3. La feuille Google Sheets « Valynor – Contenu du site »
 
-1. Créer une feuille Google Sheets **dédiée uniquement à l'affichage** avec ces colonnes :
+Le site lit en direct une feuille Google Sheets (identifiant dans `feuilleGoogle`, `src/config.ts`), partagée en lecture à « toute personne disposant du lien ». Toute modification de la feuille apparaît sur le site en quelques minutes, sans republier le site.
 
-   | Date | Horaire | Activité | Intervenant | Places restantes |
-   |---|---|---|---|---|
-   | Mise à jour | 02/12/2026 08:00 | | | |
-   | 03/12/2026 | 17:00 - 19:30 | Atelier « Fatigue et cancer » | Psychologue et diététicien | 6 |
+| Onglet | Ce qu'il alimente |
+|---|---|
+| Planning | Le planning de la page Rendez-vous (Date, Horaire, Activité, Intervenant, Places restantes) |
+| Vidéos | La page Conférences (Date, Titre, Intervenants, Lien YouTube, Résumé) |
+| Infos | « Planning mis à jour le », et le bandeau d'annonce affiché en haut de toutes les pages |
 
-   La ligne **Mise à jour** (facultative) affiche « Planning mis à jour le … » en haut du planning.
-   Les dates passées sont masquées automatiquement. `0` place affiche « Complet ».
-2. *Fichier* → *Partager* → *Publier sur le web* → choisir la feuille → format **CSV** → *Publier*.
-3. Copier le lien obtenu dans `planningCsv`.
-4. Ensuite, chaque matin : modifier simplement la feuille. Le site se met à jour seul (délai de quelques minutes côté Google).
-
-⚠️ La feuille publiée est lisible par tous : **jamais de nom de patient, de commentaire ni d'onglet caché** contenant des réservations.
+Ne pas renommer les onglets ni les titres de colonnes. ⚠️ La feuille est lisible par toute personne qui a son lien : **jamais de nom de patient, d'information médicale ni de liste d'inscrits.**
 
 ## 4. Publier du contenu
 
 - **Un article** : dupliquer un fichier de `src/content/actualites/`, changer le nom, le titre, la date et le résumé, écrire le texte (format Markdown). `brouillon: true` pour ne pas le publier.
-- **Une vidéo** : la mettre sur YouTube (éventuellement en « non répertoriée »), puis ajouter une entrée dans `src/data/conferences.ts` avec son identifiant (ce qui suit `v=` dans l'adresse). Les vidéos ne se chargent qu'au clic, sans cookie.
+- **Une vidéo** : la mettre sur YouTube (éventuellement en « non répertoriée »), puis ajouter une ligne dans l'onglet Vidéos de la feuille avec son adresse. Les vidéos ne se chargent qu'au clic, sans cookie.
 - **Les soins de support** : `src/data/association.ts` (liste `SOINS`), à aligner sur les activités réellement financées.
 - **Le bureau** : `src/data/association.ts`, passer `publier: true` une fois les noms validés.
 - **Le logo** : `public/logo.webp` (emblème rond détouré) et `public/logo-complet.jpg` (avec le nom, utilisé pour les partages sur les réseaux sociaux).

@@ -23,9 +23,11 @@ export const SITE = {
   // Lien vers l'outil de prise de rendez-vous (Doctolib, Calendly…)
   lienReservation: '',
 
-  // Lien CSV de la feuille Google Sheets du planning
-  // (Fichier → Partager → Publier sur le web → format CSV)
-  planningCsv: '',
+  // Identifiant de la feuille Google Sheets « Valynor – Contenu du site »
+  // (la partie entre /d/ et /edit dans son adresse). La feuille doit être
+  // partagée en lecture à « toute personne disposant du lien ».
+  // Onglets lus par le site : Planning, Vidéos, Infos.
+  feuilleGoogle: '1jJET4oe2IU-PU0oi65l7-x04PcRxZQBqJWiVs5ly5yQ',
 
   // Page de dons HelloAsso de l'association
   // ex. 'https://www.helloasso.com/associations/valynor/formulaires/1'

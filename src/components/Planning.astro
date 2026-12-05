@@ -1,11 +1,10 @@
 ---
 import { SITE } from '../config';
-const source = SITE.planningCsv || '/planning-exemple.csv';
-const exemple = !SITE.planningCsv;
+const exemple = !SITE.feuilleGoogle;
 ---
-<div class="planning" data-source={source} data-reservation={SITE.lienReservation}>
+<div class="planning" data-reservation={SITE.lienReservation}>
   {exemple && (
-    <p class="attente">Aperçu avec des données d'exemple. Le vrai planning s'affichera dès que le lien de la feuille Google Sheets sera renseigné dans <code>src/config.ts</code>.</p>
+    <p class="attente">Aperçu avec des données d'exemple. Le vrai planning s'affichera dès que la feuille Google Sheets sera reliée au site.</p>
   )}
   <p class="maj" hidden></p>
   <div class="legende" aria-hidden="true">
@@ -18,55 +17,34 @@ const exemple = !SITE.planningCsv;
 </div>
 
 <script>
+  import { lireOnglet, lireInfos, lireDate, echap, parseCsv } from '../scripts/feuille';
   type Ligne = { date: Date; horaire: string; activite: string; intervenant: string; places: number };
 
-  function parseCsv(texte: string): string[][] {
-    const lignes: string[][] = []; let ligne: string[] = []; let champ = ''; let guillemets = false;
-    for (let i = 0; i < texte.length; i++) {
-      const c = texte[i];
-      if (guillemets) {
-        if (c === '"' && texte[i + 1] === '"') { champ += '"'; i++; }
-        else if (c === '"') guillemets = false;
-        else champ += c;
-      } else if (c === '"') guillemets = true;
-      else if (c === ',' || c === ';') { ligne.push(champ.trim()); champ = ''; }
-      else if (c === '\n' || c === '\r') {
-        if (c === '\r' && texte[i + 1] === '\n') i++;
-        ligne.push(champ.trim()); champ = '';
-        if (ligne.some((x) => x)) lignes.push(ligne);
-        ligne = [];
-      } else champ += c;
+  async function chargerLignes(): Promise<{ lignes: string[][]; maj: string }> {
+    const p = lireOnglet('Planning');
+    if (p) {
+      const [lignes, infos] = await Promise.all([p, lireInfos()]);
+      return { lignes, maj: infos['planning mis à jour le'] || '' };
     }
-    ligne.push(champ.trim()); if (ligne.some((x) => x)) lignes.push(ligne);
-    return lignes;
+    // Pas de feuille configurée : données d'exemple
+    const t = await fetch('/planning-exemple.csv').then((r) => r.text());
+    const toutes = parseCsv(t).slice(1);
+    const ligneMaj = toutes.find((l) => /^mise à jour/i.test(l[0]));
+    return { lignes: toutes.filter((l) => l !== ligneMaj), maj: ligneMaj?.[1] || '' };
   }
-
-  function lireDate(s: string): Date | null {
-    let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
-    m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
-    return null;
-  }
-
-  const echap = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
   document.querySelectorAll<HTMLElement>('.planning').forEach(async (bloc) => {
     const zone = bloc.querySelector('.jours')!;
     const maj = bloc.querySelector<HTMLElement>('.maj')!;
     const resa = bloc.dataset.reservation || '';
     try {
-      const rep = await fetch(bloc.dataset.source!, { cache: 'no-store' });
-      if (!rep.ok) throw new Error();
-      const [, ...lignes] = parseCsv(await rep.text());
+      const { lignes, maj: texteMaj } = await chargerLignes();
+      if (texteMaj) { maj.textContent = `Planning mis à jour le ${texteMaj}`; maj.hidden = false; }
       const aujourdhui = new Date(); aujourdhui.setHours(0, 0, 0, 0);
       const creneaux: Ligne[] = [];
       for (const l of lignes) {
-        if (/^mise à jour|^mis à jour|^maj/i.test(l[0] || '')) {
-          maj.textContent = `Planning mis à jour le ${l[1]}`; maj.hidden = false; continue;
-        }
         const date = lireDate(l[0] || '');
-        if (!date || date < aujourdhui) continue;
+        if (!date || date < aujourdhui || !(l[2] || '').trim()) continue;
         creneaux.push({ date, horaire: l[1] || '', activite: l[2] || '', intervenant: l[3] || '', places: parseInt(l[4] || '0', 10) || 0 });
       }
       if (!creneaux.length) { zone.innerHTML = '<p>Aucun créneau à venir pour le moment. Revenez bientôt !</p>'; return; }
