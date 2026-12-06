@@ -37,7 +37,7 @@ export const SITE = {
   // réponses au quiz patients (se termine par /exec). Vide = aucun envoi.
   // Mode d'emploi : fichier valynor-quiz-collecte.gs (feuille privée dédiée,
   // jamais la feuille « Contenu du site »).
-  quizCollecte: '',
+  quizCollecte: 'https://script.google.com/macros/s/AKfycbytZB63LtD1yKIqwkes6-fOo5x04EikctgmiPNC5WXvXfGJhDO6-L2UAgiQaosGy6Be/exec',
 };
 
 export const NAV = [
