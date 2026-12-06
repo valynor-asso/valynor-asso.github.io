@@ -24,9 +24,10 @@ const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWi
   <meta property="og:description" content={description} />
   <meta property="og:locale" content="fr_FR" />
   <!-- Sécurité : le navigateur n'autorise que les services listés ici
-       (YouTube sans cookies, HelloAsso, Google Sheets pour le planning). -->
+       (YouTube sans cookies, HelloAsso, Google Sheets pour le planning,
+       Google Apps Script pour les réponses anonymes au quiz). -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.helloasso.com; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://docs.google.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.helloasso.com; form-action 'self'; base-uri 'self'; object-src 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 </head>
 <body>
