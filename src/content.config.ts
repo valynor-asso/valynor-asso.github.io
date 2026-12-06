@@ -19,6 +19,9 @@ const missions = defineCollection({
     titre: z.string(),
     texte: z.string(),
     chapeau: z.string(),
+    // Bloc ajouté à la page : 'contact' (moyens de nous joindre, avant le texte)
+    // ou 'annuaire' (annuaire des professionnels, après le texte)
+    bloc: z.enum(['contact', 'annuaire']).optional(),
     liens: z.array(z.object({ titre: z.string(), texte: z.string().optional(), href: z.string() })).default([]),
   }),
 });

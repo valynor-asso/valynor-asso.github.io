@@ -2,6 +2,8 @@
 // Page fille d'une mission : le texte se modifie dans src/content/missions/<mission>.md
 import Base from '../../layouts/Base.astro';
 import Feuille from '../../components/Feuille.astro';
+import NousJoindre from '../../components/NousJoindre.astro';
+import Annuaire from '../../components/Annuaire.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -18,7 +20,9 @@ export async function getStaticPaths() {
 }
 
 const { mission, toutes, precedente, suivante } = Astro.props;
-const { Content } = await render(mission);
+const { Content, headings } = await render(mission);
+const sommaire = headings.filter((h) => h.depth === 2);
+if (mission.data.bloc === 'annuaire') sommaire.push({ depth: 2, slug: 'annuaire', text: "L'annuaire" });
 const num = (n: number) => String(n).padStart(2, '0');
 ---
 <Base titre={mission.data.titre} description={mission.data.chapeau}>
@@ -30,14 +34,27 @@ const num = (n: number) => String(n).padStart(2, '0');
       <span class="surtitre">Mission {num(mission.data.numero)} sur {num(toutes.length)}</span>
       <h1><span class="num" aria-hidden="true">{num(mission.data.numero)}</span>{mission.data.titre}</h1>
       <p class="intro">{mission.data.chapeau}</p>
+      {sommaire.length > 2 && (
+        <nav class="sommaire" aria-label="Sur cette page">
+          <span class="surtitre">Sur cette page</span>
+          <ul>{sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      )}
     </div>
   </section>
 
   <section class="corps">
     <div class="etroit prose">
+      {mission.data.bloc === 'contact' && <NousJoindre />}
       <Content />
     </div>
   </section>
+
+  {mission.data.bloc === 'annuaire' && (
+    <section class="corps-annuaire">
+      <div class="conteneur"><Annuaire /></div>
+    </section>
+  )}
 
   {mission.data.liens.length > 0 && (
     <section class="fond-sauge">
@@ -108,6 +125,26 @@ const num = (n: number) => String(n).padStart(2, '0');
   h1 { display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; }
   .num { color: var(--or); font-size: .8em; }
   .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h2), .prose :global(h3) { scroll-margin-top: 96px; }
+  .prose :global(h3) { margin-top: 1.6em; }
+  .prose :global(details) { background: #fff; border: 1px solid #ece6dc; border-radius: 14px; margin: .6rem 0; padding: 0 1.2rem; }
+  .prose :global(summary) { cursor: pointer; font-weight: 600; padding: .9rem 0; list-style: none; display: flex; justify-content: space-between; gap: 1rem; color: var(--encre); }
+  .prose :global(summary::-webkit-details-marker) { display: none; }
+  .prose :global(summary::after) { content: '+'; font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: var(--or); }
+  .prose :global(details[open] summary::after) { content: '–'; }
+  .prose :global(details[open] summary) { color: var(--terre); }
+  .prose :global(details > :not(summary)) { font-size: 1.05rem; }
+  .prose :global(details[open]) { padding-bottom: .4rem; }
+  .prose :global(.astuce) { background: var(--sauge-clair); border-radius: 14px; padding: 1rem 1.3rem; margin: 1.4rem 0; font-size: 1.05rem; }
+  .prose :global(.astuce p:last-child) { margin-bottom: 0; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 1.2rem 0; background: #fff; border-radius: 14px; overflow: hidden; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid #ece6dc; vertical-align: top; }
+  .prose :global(th) { background: var(--sauge-clair); font-weight: 600; }
+  @media (max-width: 640px) { .prose :global(table) { display: block; overflow-x: auto; } }
+  .sommaire { margin-top: 1.5rem; }
+  .sommaire ul { list-style: none; padding: 0; margin: .3rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  .sommaire a { font-size: 1rem; }
+  .corps-annuaire { padding-top: 0; }
   .prose :global(strong) { color: var(--terre-fonce); font-weight: 600; }
   .liens { margin-top: 2rem; }
   .carte-lien { text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }

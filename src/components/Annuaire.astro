@@ -1,0 +1,134 @@
+---
+// Annuaire des professionnels et structures (page « Soigner près de chez soi »).
+// - Structures publiques et associatives : src/data/annuaire.ts
+// - Professionnels de santé : onglet « Annuaire » de la feuille Google
+//   (colonnes : Catégorie, Nom, Profession ou spécialité, Adresse, Commune,
+//   Téléphone, Courriel, Site web, Précisions), lu en direct par le navigateur.
+import { STRUCTURES } from '../data/annuaire';
+---
+<div class="annuaire" id="annuaire">
+  <h2>L'annuaire</h2>
+  <div class="outils">
+    <label class="recherche">
+      <span class="sr-only">Rechercher dans l'annuaire</span>
+      <input type="search" placeholder="Rechercher : kinésithérapeute, Poissy, diététique…" autocomplete="off" />
+    </label>
+    <div class="filtres" role="group" aria-label="Filtrer par catégorie"></div>
+  </div>
+  <p class="compte" aria-live="polite"></p>
+  <div class="liste">
+    {[...new Set(STRUCTURES.map((s) => s.categorie))].map((cat) => (
+      <section class="groupe">
+        <h3>{cat}</h3>
+        <div class="fiches">
+          {STRUCTURES.filter((s) => s.categorie === cat).map((s) => (
+            <article class="fiche">
+              <h4>{s.nom}</h4>
+              {s.profession && <p class="metier">{s.profession}</p>}
+              {(s.adresse || s.commune) && <p>{[s.adresse, s.commune].filter(Boolean).join(', ')}</p>}
+              {s.telephone && <p><a href={`tel:${s.telephone.replace(/\s/g, '')}`}>{s.telephone}</a></p>}
+              {s.email && <p><a href={`mailto:${s.email}`}>{s.email}</a></p>}
+              {s.site && <p><a href={s.site} target="_blank" rel="noopener">Site web</a></p>}
+              {s.precisions && <p class="precisions">{s.precisions}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+  <script type="application/json" id="annuaire-structures" set:html={JSON.stringify(STRUCTURES)} />
+</div>
+
+<script>
+  import { lireOnglet, echap } from '../scripts/feuille';
+  import type { Fiche } from '../data/annuaire';
+
+  const bloc = document.getElementById('annuaire');
+  if (bloc) initialiser(bloc);
+
+  async function initialiser(bloc: HTMLElement) {
+    const structures: Fiche[] = JSON.parse(bloc.querySelector('#annuaire-structures')!.textContent || '[]');
+    let professionnels: Fiche[] = [];
+    try {
+      const lignes = (await lireOnglet('Annuaire')) || [];
+      professionnels = lignes
+        .filter((l) => (l[1] || '').trim())
+        .map((l) => ({
+          categorie: (l[0] || 'Autres professionnels').trim(),
+          nom: l[1], profession: l[2], adresse: l[3], commune: l[4],
+          telephone: l[5], email: l[6], site: l[7], precisions: l[8],
+        }))
+        .sort((a, b) => a.categorie.localeCompare(b.categorie, 'fr') || (a.commune || '').localeCompare(b.commune || '', 'fr') || a.nom.localeCompare(b.nom, 'fr'));
+    } catch { /* feuille indisponible : on garde les structures */ }
+
+    const toutes = [...professionnels, ...structures];
+    const categories = [...new Set(toutes.map((f) => f.categorie))];
+    const liste = bloc.querySelector<HTMLElement>('.liste')!;
+    const filtres = bloc.querySelector<HTMLElement>('.filtres')!;
+    const champ = bloc.querySelector<HTMLInputElement>('input[type=search]')!;
+    const compte = bloc.querySelector<HTMLElement>('.compte')!;
+    let categorie = '';
+
+    filtres.innerHTML = ['', ...categories].map((c) =>
+      `<button type="button" data-cat="${echap(c)}" aria-pressed="${c === '' ? 'true' : 'false'}">${c ? echap(c) : 'Tout'}</button>`).join('');
+    filtres.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      categorie = b.dataset.cat || '';
+      filtres.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      afficher();
+    });
+    champ.addEventListener('input', afficher);
+
+    const sansAccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const lienSur = (u = '') => (/^https?:\/\//.test(u) ? u : '');
+
+    function fiche(f: Fiche) {
+      const tel = (f.telephone || '').trim();
+      const site = lienSur((f.site || '').trim());
+      const mail = (f.email || '').trim();
+      return `<article class="fiche">
+        <h4>${echap(f.nom)}</h4>
+        ${f.profession ? `<p class="metier">${echap(f.profession)}</p>` : ''}
+        ${f.adresse || f.commune ? `<p>${echap([f.adresse, f.commune].filter(Boolean).join(', '))}</p>` : ''}
+        ${tel ? `<p><a href="tel:${echap(tel.replace(/\s/g, ''))}">${echap(tel)}</a></p>` : ''}
+        ${/^[^\s@]+@[^\s@]+$/.test(mail) ? `<p><a href="mailto:${echap(mail)}">${echap(mail)}</a></p>` : ''}
+        ${site ? `<p><a href="${echap(site)}" target="_blank" rel="noopener">Site web</a></p>` : ''}
+        ${f.precisions ? `<p class="precisions">${echap(f.precisions)}</p>` : ''}
+      </article>`;
+    }
+
+    function afficher() {
+      const q = sansAccent(champ.value.trim());
+      const visibles = toutes.filter((f) =>
+        (!categorie || f.categorie === categorie) &&
+        (!q || sansAccent([f.nom, f.profession, f.commune, f.adresse, f.categorie, f.precisions].join(' ')).includes(q)));
+      const cats = categories.filter((c) => visibles.some((f) => f.categorie === c));
+      liste.innerHTML = cats.length
+        ? cats.map((c) => `<section class="groupe"><h3>${echap(c)}</h3><div class="fiches">${visibles.filter((f) => f.categorie === c).map(fiche).join('')}</div></section>`).join('')
+        : '<p>Aucun résultat. Essayez un autre mot ou une autre catégorie.</p>';
+      compte.textContent = `${visibles.length} fiche${visibles.length > 1 ? 's' : ''}`;
+    }
+    afficher();
+  }
+</script>
+
+<style is:global>
+  .annuaire .outils { display: grid; gap: .9rem; margin: 1rem 0 .5rem; }
+  .annuaire input[type=search] { width: 100%; font: inherit; padding: .75rem 1rem; border: 1.5px solid #e4dccf; border-radius: 999px; background: #fff; }
+  .annuaire input[type=search]:focus { border-color: var(--terre); outline: none; }
+  .annuaire .filtres { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .annuaire .filtres button { font: inherit; font-size: .95rem; padding: .4rem .95rem; border-radius: 999px; border: 1.5px solid #e4dccf; background: #fff; color: var(--encre); cursor: pointer; }
+  .annuaire .filtres button:hover { border-color: var(--terre); color: var(--terre); }
+  .annuaire .filtres button[aria-pressed='true'] { background: var(--terre); border-color: var(--terre); color: #fff; }
+  .annuaire .compte { font-size: .95rem; color: var(--gris); margin: .3rem 0 0; }
+  .annuaire .groupe { margin-top: 1.8rem; }
+  .annuaire .groupe h3 { font-size: 1.5rem; }
+  .annuaire .fiches { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .annuaire .fiche { background: #fff; border: 1px solid #ece6dc; border-radius: var(--rayon); padding: 1.2rem 1.3rem; font-size: 1rem; }
+  .annuaire .fiche h4 { font-family: var(--serif); font-size: 1.3rem; color: var(--terre); margin: 0 0 .3rem; line-height: 1.2; }
+  .annuaire .fiche p { margin: 0 0 .3rem; }
+  .annuaire .fiche .metier { color: var(--gris); }
+  .annuaire .fiche .precisions { font-size: .92rem; color: var(--gris); margin-top: .5rem; }
+  .annuaire .fiche a { word-break: break-word; }
+</style>
