@@ -32,6 +32,12 @@ export const SITE = {
   // Page de dons HelloAsso de l'association
   // ex. 'https://www.helloasso.com/associations/valynor/formulaires/1'
   helloasso: '',
+
+  // Adresse du script Google Apps Script qui reçoit, de façon anonyme, les
+  // réponses au quiz patients (se termine par /exec). Vide = aucun envoi.
+  // Mode d'emploi : fichier valynor-quiz-collecte.gs (feuille privée dédiée,
+  // jamais la feuille « Contenu du site »).
+  quizCollecte: '',
 };
 
 export const NAV = [
@@ -40,5 +46,6 @@ export const NAV = [
   { href: '/soins-de-support/', label: 'Soins de support' },
   { href: '/conferences/', label: 'Conférences' },
   { href: '/actualites/', label: 'Actualités' },
+  { href: '/quiz/', label: 'Quiz patients' },
   { href: '/rendez-vous/', label: 'Rendez-vous' },
 ];

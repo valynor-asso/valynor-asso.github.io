@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { QUIZ } from '../data/quiz';
+const ENDPOINT = SITE.quizCollecte;
+---
+<Base titre="Quiz patients" description="Mes précautions pendant la radiothérapie : un quiz par zone traitée pour vérifier vos connaissances, avec des réponses expliquées.">
+  <section class="haut">
+    <div class="etroit">
+      <span class="surtitre">Quiz patients</span>
+      <h1>Mes précautions pendant la radiothérapie</h1>
+      <p class="intro">Choisissez la zone traitée et testez vos connaissances. Chaque réponse est expliquée, et vous pouvez revenir aux questions précédentes.</p>
+    </div>
+  </section>
+
+  <nav class="onglets" aria-label="Zones traitées"><div class="rangee" id="q-onglets" role="tablist"></div></nav>
+
+  <section class="corps">
+    <div class="etroit">
+      <p class="zone" id="q-intro"></p>
+      <div class="carte quiz" id="q-carte" aria-live="polite">
+        <noscript>Ce quiz nécessite JavaScript.</noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="fond-sauge">
+    <div class="etroit">
+      <h2>Une question, un doute ?</h2>
+      <p>L'équipe vous voit à chaque séance et lors de la consultation de suivi : c'est le bon moment pour parler de vos effets secondaires. En cas d'urgence vitale, appelez le <strong>15</strong> ou le <strong>112</strong>.</p>
+      <p class="petit">Ce quiz rappelle des conseils généraux, regroupés par zone traitée. Il ne remplace pas les consignes de votre équipe soignante, qui peuvent être différentes pour votre situation. Vos réponses sont enregistrées de façon anonyme pour améliorer la qualité des questions (voir la <a href="/confidentialite/">politique de confidentialité</a>).</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .haut { padding-bottom: 1.5rem; }
+  .corps { padding-top: 1.5rem; }
+  .onglets { background: var(--creme); border-block: 1px solid var(--sauge-clair); }
+  .rangee { display: flex; gap: .5rem; overflow-x: auto; padding: .75rem 1.25rem; max-width: 760px; margin-inline: auto; }
+  .zone { color: var(--gris); font-size: 1rem; margin-bottom: .8rem; }
+  .petit { font-size: 1rem; color: var(--gris); }
+</style>
+<style is:global>
+  .rangee button { flex: none; min-height: 44px; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--sauge); background: #fff; color: var(--encre); font: inherit; font-size: 1rem; white-space: nowrap; cursor: pointer; }
+  .rangee button[aria-selected=true] { background: var(--terre); border-color: var(--terre); color: #fff; font-weight: 600; }
+  .rangee .fait::after { content: " ✓"; color: var(--vert-ok); }
+  .rangee button[aria-selected=true].fait::after { color: #fff; }
+  .quiz button { font: inherit; color: inherit; cursor: pointer; }
+  .quiz button:focus-visible, .rangee button:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+  .q-meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .95rem; color: var(--gris); margin-bottom: .5rem; }
+  .q-barre { height: 6px; background: var(--sauge-clair); border-radius: 6px; margin-bottom: 1.4rem; overflow: hidden; }
+  .q-barre i { display: block; height: 100%; background: var(--terre); transition: width .3s; }
+  .quiz h2 { font-size: clamp(1.6rem, 3.4vw, 2rem); margin-bottom: .4rem; }
+  .q-type { display: inline-block; font-size: .9rem; font-weight: 600; color: var(--terre-fonce); background: var(--sauge-clair); border-radius: 999px; padding: .15rem .8rem; margin-bottom: 1rem; }
+  .q-opts { display: grid; gap: .6rem; }
+  .q-opt { text-align: left; min-height: 52px; padding: .75rem 1rem; border-radius: 12px; border: 1.5px solid var(--sauge-clair); background: var(--creme); display: flex; gap: .75rem; align-items: flex-start; }
+  .q-opt b { flex: none; width: 26px; height: 26px; border: 2px solid var(--sauge); display: grid; place-items: center; font-size: .85rem; margin-top: 2px; }
+  .u .q-opt b { border-radius: 50%; } .m .q-opt b { border-radius: 6px; }
+  .q-opt:hover:not(:disabled) { border-color: var(--terre); }
+  .q-opt[aria-pressed=true] { border-color: var(--terre); background: #fff; }
+  .q-opt[aria-pressed=true] b { background: var(--terre); border-color: var(--terre); color: #fff; }
+  .q-opt:disabled { cursor: default; }
+  .q-opt.bon { border-color: var(--vert-ok); background: #e9f1e8; } .q-opt.bon b { background: var(--vert-ok); border-color: var(--vert-ok); color: #fff; }
+  .q-opt.oubli { border: 1.5px dashed var(--vert-ok); } .q-opt.oubli b { border-color: var(--vert-ok); }
+  .q-opt.faux { border-color: var(--terre); background: #f6e6e2; } .q-opt.faux b { background: var(--terre); border-color: var(--terre); color: #fff; }
+  .q-opt small { display: block; font-size: .85rem; color: var(--vert-ok); font-weight: 600; }
+  .q-fb { margin-top: 1.1rem; padding: .9rem 1rem; border-radius: 12px; background: var(--sauge-clair); border-left: 4px solid var(--or); }
+  .q-fb strong { display: block; margin-bottom: .2rem; }
+  .q-fb.ok { border-color: var(--vert-ok); } .q-fb.ko { border-color: var(--terre); }
+  .q-nav { display: flex; justify-content: space-between; gap: .6rem; margin-top: 1.3rem; flex-wrap: wrap; }
+  .q-nav .d { margin-left: auto; display: flex; gap: .6rem; flex-wrap: wrap; }
+  .quiz .bouton:disabled { opacity: .45; cursor: default; }
+  .q-score { font-family: var(--serif); font-size: clamp(3rem, 9vw, 4.2rem); color: var(--terre); line-height: 1; margin: .3rem 0 .5rem; }
+  .q-recap { margin: .8rem 0 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+  .q-recap li { padding: .75rem .9rem; border-radius: 12px; background: var(--creme); border: 1px solid var(--sauge-clair); font-size: 1rem; }
+  .q-recap li span { display: block; font-weight: 600; margin-bottom: .1rem; }
+</style>
+
+<script is:inline define:vars={{ Q: QUIZ, ENDPOINT }}>
+{
+const keys=Object.keys(Q), tabs=document.getElementById('q-onglets'), card=document.getElementById('q-carte'), intro=document.getElementById('q-intro');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+const done={};
+let cur='general', idx=0, answers=[], picks=[], perms=[], sid='';
+
+function send(d){
+  if(!ENDPOINT)return;
+  try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({sid,quiz:cur,...d})}).catch(()=>{})}catch(e){}
+}
+function drawTabs(){
+  tabs.innerHTML=keys.map(k=>`<button role="tab" id="t-${k}" aria-selected="${k===cur}" class="${done[k]!=null?'fait':''}" data-k="${k}">${esc(Q[k].n)}</button>`).join('');
+}
+function start(k){
+  cur=Q[k]?k:'general'; idx=0; answers=[]; picks=[];
+  perms=Q[cur].q.map(x=>shuf(x[3].length));
+  sid=Math.random().toString(36).slice(2,10);
+  drawTabs(); document.getElementById('t-'+cur).scrollIntoView({block:'nearest',inline:'center'});
+  intro.textContent=Q[cur].i; drawQ(); send({ev:'start'});
+}
+function drawQ(){
+  const set=Q[cur].q, [,t,q,opts]=set[idx], a=answers[idx], sel=picks[idx]||[];
+  card.innerHTML=`<div class="q-meta"><span>${esc(Q[cur].n)}</span><span>Question ${idx+1} sur ${set.length}</span></div>
+  <div class="q-barre"><i style="width:${(idx+(a?1:0))/set.length*100}%"></i></div>
+  <h2>${esc(q)}</h2><span class="q-type">${t==='m'?'Plusieurs réponses possibles':'Une seule réponse'}</span>
+  <div class="q-opts ${t}" role="group">${perms[idx].map((i,p)=>`<button class="q-opt" data-i="${i}" aria-pressed="${sel.includes(i)}"><b>${'ABCDE'[p]}</b><span>${esc(opts[i])}</span></button>`).join('')}</div>
+  <div id="q-fb"></div>
+  <div class="q-nav">${idx?'<button class="bouton secondaire" data-act="prev">← Question précédente</button>':''}<div class="d" id="q-nav"></div></div>`;
+  if(a)reveal(); else drawValidate();
+}
+function drawValidate(){
+  document.getElementById('q-nav').innerHTML=`<button class="bouton" data-act="check" ${(picks[idx]||[]).length?'':'disabled'}>Valider</button>`;
+}
+function reveal(){
+  const [,,,opts,c,ex]=Q[cur].q[idx], a=answers[idx], ok=same(a,c);
+  card.querySelectorAll('.q-opt').forEach(b=>{const i=+b.dataset.i;b.disabled=true;b.removeAttribute('aria-pressed');
+    if(c.includes(i)&&a.includes(i))b.classList.add('bon');
+    else if(c.includes(i)){b.classList.add('oubli');b.querySelector('span').insertAdjacentHTML('beforeend','<small>Bonne réponse à cocher aussi</small>')}
+    else if(a.includes(i))b.classList.add('faux')});
+  const part=!ok&&a.some(i=>c.includes(i));
+  const head=ok?'Bonne réponse':part?'Réponse incomplète':(c.length>1?'Les bonnes réponses : ':'La bonne réponse : ')+c.map(i=>opts[i]).join(' ; ');
+  document.getElementById('q-fb').innerHTML=`<div class="q-fb ${ok?'ok':'ko'}"><strong>${esc(head)}</strong>${esc(ex)}</div>`;
+  const last=idx===Q[cur].q.length-1;
+  document.getElementById('q-nav').innerHTML=`<button class="bouton" data-act="${last?'end':'next'}">${last?'Voir mon résultat':'Question suivante →'}</button>`;
+  card.querySelector('.q-barre i').style.width=(idx+1)/Q[cur].q.length*100+'%';
+}
+function end(){
+  const set=Q[cur].q, good=set.filter((s,i)=>answers[i]&&same(answers[i],s[4])).length;
+  done[cur]=good; drawTabs(); send({ev:'finish',score:good,total:set.length});
+  const missed=set.filter((s,i)=>!(answers[i]&&same(answers[i],s[4])));
+  const msg=good===set.length?'Bravo, vous connaissez bien vos précautions.':good>=set.length-1?'Très bien. Relisez le point ci-dessous.':'Quelques points à revoir. Vous pouvez en parler avec votre équipe lors de votre prochaine séance.';
+  const nxt=keys[(keys.indexOf(cur)+1)%keys.length];
+  card.innerHTML=`<div class="q-meta"><span>${esc(Q[cur].n)}</span><span>Terminé</span></div>
+  <div class="q-score">${good} / ${set.length}</div><p>${msg}</p>
+  ${missed.length?`<h3>À retenir</h3><ul class="q-recap">${missed.map(s=>`<li><span>${esc(s[2])}</span>${esc(s[4].map(i=>s[3][i]).join(' ; '))}. ${esc(s[5])}</li>`).join('')}</ul>`:''}
+  <div class="q-nav"><button class="bouton secondaire" data-act="back">← Revoir mes réponses</button><div class="d"><button class="bouton secondaire" data-act="again">Recommencer</button><button class="bouton" data-act="go" data-k="${nxt}">Quiz suivant : ${esc(Q[nxt].n)}</button></div></div>`;
+}
+
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(location.hash==='#'+b.dataset.k)start(b.dataset.k);else location.hash=b.dataset.k}});
+card.addEventListener('click',e=>{
+  const o=e.target.closest('.q-opt');
+  if(o&&!o.disabled){
+    const i=+o.dataset.i, t=Q[cur].q[idx][1], s=picks[idx]||[];
+    picks[idx]=t==='u'?[i]:s.includes(i)?s.filter(x=>x!==i):[...s,i];
+    card.querySelectorAll('.q-opt').forEach(b=>b.setAttribute('aria-pressed',picks[idx].includes(+b.dataset.i)));
+    drawValidate(); return;
+  }
+  const b=e.target.closest('[data-act]'); if(!b||b.disabled)return;
+  const act=b.dataset.act, s=Q[cur].q[idx];
+  if(act==='check'){
+    answers[idx]=[...picks[idx]].sort(); reveal();
+    send({ev:'answer',q:s[0],qtext:s[2],sel:answers[idx].map(i=>'ABCDE'[i]).join(''),seltext:answers[idx].map(i=>s[3][i]).join(' | '),ok:same(answers[idx],s[4])?1:0});
+    document.querySelector('#q-nav .bouton').focus();
+  }
+  else if(act==='next'){idx++;drawQ();card.querySelector('.q-opt').focus()}
+  else if(act==='prev'){idx--;drawQ()}
+  else if(act==='back'){idx=Q[cur].q.length-1;drawQ()}
+  else if(act==='end')end();
+  else if(act==='again')start(cur);
+  else if(act==='go'){location.hash=b.dataset.k;card.scrollIntoView({block:'start'})}
+});
+const route=()=>start(location.hash.slice(1));
+window.addEventListener('hashchange',route); route();
+}
+</script>

@@ -68,3 +68,8 @@ npm install
 npm run dev      # aperçu sur http://localhost:4321
 npm run build    # génère le site dans dist/
 ```
+
+## Quiz patients
+
+- Page : `/quiz/` ; questions dans `src/data/quiz.ts` (garder les identifiants g1, s1… stables : les statistiques s'appuient dessus).
+- Réponses enregistrées de façon anonyme dans une feuille Google **privée** dédiée, via le script `outils/valynor-quiz-collecte.gs` (mode d'emploi en tête du fichier). Coller l'adresse du script déployé (…/exec) dans `quizCollecte` de `src/config.ts`. Tant que ce champ est vide, rien n'est envoyé.
