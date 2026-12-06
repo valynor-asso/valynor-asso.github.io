@@ -11,4 +11,16 @@ const actualites = defineCollection({
   }),
 });
 
-export const collections = { actualites };
+// Une page fille par mission de l'association : /association/<nom-du-fichier>/
+const missions = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/missions' }),
+  schema: z.object({
+    numero: z.number().int(),
+    titre: z.string(),
+    texte: z.string(),
+    chapeau: z.string(),
+    liens: z.array(z.object({ titre: z.string(), texte: z.string().optional(), href: z.string() })).default([]),
+  }),
+});
+
+export const collections = { actualites, missions };

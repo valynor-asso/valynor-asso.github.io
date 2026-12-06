@@ -41,6 +41,7 @@ Ne pas renommer les onglets ni les titres de colonnes. ⚠️ La feuille est lis
 
 - **Un article** : dupliquer un fichier de `src/content/actualites/`, changer le nom, le titre, la date et le résumé, écrire le texte (format Markdown). `brouillon: true` pour ne pas le publier.
 - **Une vidéo** : la mettre sur YouTube (éventuellement en « non répertoriée »), puis ajouter une ligne dans l'onglet Vidéos de la feuille avec son adresse. Les vidéos ne se chargent qu'au clic, sans cookie.
+- **Les missions** : une page par mission (`/association/<nom-du-fichier>/`), texte dans `src/content/missions/`. Modifier le titre, le texte court (carte de la page L'association), le chapeau, les liens « Pour aller plus loin » et le corps de la page (Markdown). Le champ `numero` fixe l'ordre ; le nom du fichier donne l'adresse de la page.
 - **Les soins de support** : `src/data/association.ts` (liste `SOINS`), à aligner sur les activités réellement financées.
 - **Le bureau** : `src/data/association.ts`, passer `publier: true` une fois les noms validés.
 - **Le logo** : `public/logo.webp` (emblème rond détouré) et `public/logo-complet.jpg` (avec le nom, utilisé pour les partages sur les réseaux sociaux).
