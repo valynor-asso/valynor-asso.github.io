@@ -1,0 +1,71 @@
+/* Styles partagés des pages filles (missions, soins de support). */
+.page-fille .haut{ padding-bottom: 1rem; }
+.page-fille .corps{ padding-top: 1.5rem; }
+.page-fille .fil{ font-size: .95rem; color: var(--gris); margin-bottom: 1.5rem; }
+.page-fille .fil a{ color: var(--gris); }
+.page-fille .fil a:hover{ color: var(--terre); }
+.page-fille h1{ display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; }
+.page-fille .num{ color: var(--or); font-size: .8em; }
+.page-fille .prose h2:first-child{ margin-top: 0; }
+.page-fille .prose h2, .page-fille .prose h3{ scroll-margin-top: 96px; }
+.page-fille .prose h3{ margin-top: 1.6em; }
+.page-fille .prose details{ background: #fff; border: 1px solid #ece6dc; border-radius: 14px; margin: .6rem 0; padding: 0 1.2rem; }
+.page-fille .prose summary{ cursor: pointer; font-weight: 600; padding: .9rem 0; list-style: none; display: flex; justify-content: space-between; gap: 1rem; color: var(--encre); }
+.page-fille .prose summary::-webkit-details-marker{ display: none; }
+.page-fille .prose summary::after{ content: '+'; font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: var(--or); }
+.page-fille .prose details[open] summary::after{ content: '–'; }
+.page-fille .prose details[open] summary{ color: var(--terre); }
+.page-fille .prose details > :not(summary){ font-size: 1.05rem; }
+.page-fille .prose details[open]{ padding-bottom: .4rem; }
+.page-fille .prose .astuce{ background: var(--sauge-clair); border-radius: 14px; padding: 1rem 1.3rem; margin: 1.4rem 0; font-size: 1.05rem; }
+.page-fille .prose .astuce p:last-child{ margin-bottom: 0; }
+.page-fille .prose table{ width: 100%; border-collapse: collapse; font-size: 1rem; margin: 1.2rem 0; background: #fff; border-radius: 14px; overflow: hidden; }
+.page-fille .prose th, .page-fille .prose td{ text-align: left; padding: .7rem .9rem; border-bottom: 1px solid #ece6dc; vertical-align: top; }
+.page-fille .prose th{ background: var(--sauge-clair); font-weight: 600; }
+@media (max-width: 640px) { .page-fille .prose table { display: block; overflow-x: auto; } }
+.page-fille .sommaire{ margin-top: 1.5rem; }
+.page-fille .sommaire ul{ list-style: none; padding: 0; margin: .3rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.page-fille .sommaire a{ font-size: 1rem; }
+.page-fille .corps-annuaire{ padding-top: 0; }
+.page-fille .prose strong{ color: var(--terre-fonce); font-weight: 600; }
+.page-fille .liens{ margin-top: 2rem; }
+.page-fille .carte-lien{ text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
+.page-fille .carte-lien:hover{ transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(130,53,40,.4); color: inherit; }
+.page-fille .carte-lien h3{ font-size: 1.35rem; }
+.page-fille .icone{ display: block; margin-bottom: .4rem; }
+
+.page-fille .suite{ display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.page-fille .suite .carte{ padding: 1.3rem 1.6rem; }
+.page-fille .suite strong{ font-family: var(--serif); font-size: 1.45rem; font-weight: 600; color: var(--terre); line-height: 1.2; }
+.page-fille .suite .surtitre{ margin-bottom: .2rem; }
+.page-fille .droite{ text-align: right; }
+@media (max-width: 640px) { .page-fille .suite { grid-template-columns: 1fr; } .page-fille .droite { text-align: left; } }
+
+.page-fille .toutes{ margin-top: 2.5rem; }
+.page-fille .toutes ul{ list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.page-fille .toutes a{ display: inline-block; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid #e4dccf; background: #fff; text-decoration: none; color: var(--encre); font-size: 1rem; }
+.page-fille .toutes a:hover{ border-color: var(--terre); color: var(--terre); }
+.page-fille .toutes a[aria-current='page']{ background: var(--terre); border-color: var(--terre); color: #fff; }
+.page-fille .petit-num{ font-family: var(--serif); font-weight: 600; color: var(--or); margin-right: .2rem; }
+.page-fille .toutes a[aria-current='page'] .petit-num{ color: #f3e6d6; }
+
+.page-fille .bandeau-don{ background: var(--terre); color: #fff; }
+.page-fille .bandeau-don h2{ color: #fff; }
+.page-fille .bandeau-in{ display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.page-fille .bandeau-in p{ max-width: 60ch; margin: 0; opacity: .92; }
+.page-fille .bandeau-don .bouton{ background: #fff; color: var(--terre); border-color: #fff; }
+.page-fille .bandeau-don .bouton:hover{ background: var(--creme); }
+
+/* Pages des soins de support */
+.page-fille .benefices { background: #fff; border: 1px solid #ece6dc; border-left: 4px solid var(--or); border-radius: var(--rayon); padding: 1.3rem 1.6rem; margin-top: 1.8rem; }
+.page-fille .benefices h2 { font-size: 1.45rem; margin: 0 0 .6rem; }
+.page-fille .benefices ul { margin: 0 0 .9rem; padding-left: 1.2rem; }
+.page-fille .benefices li { margin: .25rem 0; }
+.page-fille .preuve { font-size: .98rem; color: var(--gris); margin: 0; }
+.page-fille .badge { display: inline-block; font-size: .85rem; font-weight: 600; padding: .2rem .7rem; border-radius: 999px; margin-right: .5rem; color: #fff; }
+.page-fille .badge-eleve { background: #4e7a5a; }
+.page-fille .badge-modere { background: var(--or); }
+.page-fille .badge-limite { background: var(--gris); }
+.page-fille .prose ol { padding-left: 1.4rem; }
+.page-fille .prose h2#références + ol, .page-fille .prose h2#references + ol { font-size: .95rem; color: var(--gris); }
+.page-fille .avertissement { margin-top: 2.5rem; font-size: .95rem; color: var(--gris); font-style: italic; }

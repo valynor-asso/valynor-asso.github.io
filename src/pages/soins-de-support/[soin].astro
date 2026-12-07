@@ -1,0 +1,121 @@
+---
+// Page fille d'un soin de support : le texte se modifie dans src/content/soins/<soin>.md
+import Base from '../../layouts/Base.astro';
+import Feuille from '../../components/Feuille.astro';
+import { getCollection, render } from 'astro:content';
+import { SOINS } from '../../data/association';
+import '../../styles/page-fille.css';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('soins');
+  // Ordre = celui de la liste SOINS (src/data/association.ts)
+  const ordonnes = SOINS.map((s) => pages.find((p) => p.id === s.id)).filter((p) => p !== undefined);
+  return ordonnes.map((soin, i) => ({
+    params: { soin: soin.id },
+    props: {
+      soin,
+      tous: ordonnes.map((x) => ({ id: x.id, titre: x.data.titre })),
+      precedent: ordonnes[i - 1],
+      suivant: ordonnes[i + 1],
+    },
+  }));
+}
+
+const { soin, tous, precedent, suivant } = Astro.props;
+const { Content, headings } = await render(soin);
+const sommaire = headings.filter((h) => h.depth === 2);
+const { niveau, texte: preuveTexte } = soin.data.preuve;
+---
+<Base titre={soin.data.titre} description={soin.data.chapeau}>
+  <div class="page-fille">
+    <section class="haut">
+      <div class="etroit">
+        <nav class="fil" aria-label="Fil d'Ariane">
+          <a href="/soins-de-support/">Soins de support</a> <span aria-hidden="true">›</span> {soin.data.titre}
+        </nav>
+        <span class="surtitre">Soin de support</span>
+        <h1>{soin.data.titre}</h1>
+        <p class="intro">{soin.data.chapeau}</p>
+
+        <aside class="benefices" aria-labelledby="benefices-titre">
+          <h2 id="benefices-titre">Les bénéfices attendus</h2>
+          <ul>{soin.data.benefices.map((b) => <li>{b}</li>)}</ul>
+          <p class="preuve">
+            <span class={`badge badge-${niveau === 'élevé' ? 'eleve' : niveau === 'modéré' ? 'modere' : 'limite'}`}>Niveau de preuve : {niveau}</span>
+            {preuveTexte}
+          </p>
+        </aside>
+
+        {sommaire.length > 2 && (
+          <nav class="sommaire" aria-label="Sur cette page">
+            <span class="surtitre">Sur cette page</span>
+            <ul>{sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+          </nav>
+        )}
+      </div>
+    </section>
+
+    <section class="corps">
+      <div class="etroit prose">
+        <Content />
+        <p class="avertissement">Ces informations sont générales et ne remplacent pas l'avis de votre équipe soignante. Mises à jour en décembre 2026.</p>
+      </div>
+    </section>
+
+    {soin.data.liens.length > 0 && (
+      <section class="fond-sauge">
+        <div class="conteneur">
+          <h2>Pour aller plus loin</h2>
+          <div class="grille liens">
+            {soin.data.liens.map((l) => (
+              <a class="carte carte-lien" href={l.href}>
+                <span class="icone"><Feuille /></span>
+                <h3>{l.titre}</h3>
+                {l.texte && <p>{l.texte}</p>}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section>
+      <div class="conteneur">
+        <nav class="suite" aria-label="Soins précédent et suivant">
+          {precedent ? (
+            <a class="carte carte-lien" href={`/soins-de-support/${precedent.id}/`} rel="prev">
+              <span class="surtitre">← Soin précédent</span>
+              <strong>{precedent.data.titre}</strong>
+            </a>
+          ) : <span />}
+          {suivant ? (
+            <a class="carte carte-lien droite" href={`/soins-de-support/${suivant.id}/`} rel="next">
+              <span class="surtitre">Soin suivant →</span>
+              <strong>{suivant.data.titre}</strong>
+            </a>
+          ) : <span />}
+        </nav>
+
+        <div class="toutes">
+          <span class="surtitre">Tous nos soins de support</span>
+          <ul>
+            {tous.map((s) => (
+              <li><a href={`/soins-de-support/${s.id}/`} aria-current={s.id === soin.id ? 'page' : undefined}>{s.titre}</a></li>
+            ))}
+            <li><a href="/association/preserver-la-vie-professionnelle/">Droits et vie professionnelle</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bandeau-don">
+      <div class="conteneur bandeau-in">
+        <div>
+          <h2>Soutenir ce soin</h2>
+          <p>Ce soin n'est pas toujours remboursé. Chaque don aide Valynor à le proposer aux patients du centre et à leurs proches.</p>
+        </div>
+        <a href="/dons/" class="bouton">Faire un don</a>
+      </div>
+    </section>
+  </div>
+</Base>

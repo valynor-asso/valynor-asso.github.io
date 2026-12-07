@@ -4,7 +4,7 @@ titre: Soutenir les proches
 texte: "Soutien psychologique, notamment pour les enfants et adolescents, réunions d'information, éducation thérapeutique et explications accessibles sur les traitements."
 chapeau: "Quand le cancer touche une personne, c'est toute sa famille qui est concernée. Conjoints, enfants, parents, amis : les proches accompagnent, rassurent, organisent… et ont eux aussi besoin d'être soutenus."
 liens:
-  - { titre: "Soutien psychologique", texte: "Un espace d'écoute, y compris pour les enfants et adolescents.", href: "/association/proposer-des-soins-de-support/#soutien-psychologique" }
+  - { titre: "Soutien psychologique", texte: "Un espace d'écoute, y compris pour les enfants et adolescents.", href: "/soins-de-support/psychologie/" }
   - { titre: "Conférences & vidéos", texte: "Des explications accessibles, à revoir en famille.", href: "/conferences/" }
   - { titre: "Vos droits d'aidant", texte: "Congé de proche aidant et questions fréquentes.", href: "/association/preserver-la-vie-professionnelle/#pour-les-proches" }
 ---
