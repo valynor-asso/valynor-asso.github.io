@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { MISSIONS, BUREAU } from '../data/association';
+import { BUREAU } from '../data/association';
+import { getCollection } from 'astro:content';
+const missions = (await getCollection('missions')).sort((a, b) => a.data.numero - b.data.numero);
 import { SITE } from '../config';
 ---
 <Base titre="L'association" description="Les missions de Valynor, association loi 1901 de soins de support en cancérologie à Saint-Germain-en-Laye.">
@@ -11,12 +13,20 @@ import { SITE } from '../config';
       <p class="intro">Valynor est une association loi 1901 à but non lucratif, créée en août 2023 par des soignants du {SITE.lieu.nom}. Elle a pour but d'améliorer la qualité de vie des personnes touchées par un cancer et de leurs proches.</p>
     </div>
   </section>
-  <section class="fond-sauge">
+  <section class="fond-sauge" id="missions">
     <div class="conteneur">
       <h2>Nos missions</h2>
+      <p>Cliquez sur une mission pour découvrir comment nous agissons.</p>
       <ol class="missions">
-        {MISSIONS.map((m, i) => (
-          <li class="carte"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{m.titre}</h3><p>{m.texte}</p></li>
+        {missions.map((m) => (
+          <li>
+            <a class="carte mission" href={`/association/${m.id}/`}>
+              <span class="num">{String(m.data.numero).padStart(2, '0')}</span>
+              <h3>{m.data.titre}</h3>
+              <p>{m.data.texte}</p>
+              <span class="suite">En savoir plus <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
         ))}
       </ol>
     </div>
@@ -40,5 +50,11 @@ import { SITE } from '../config';
 </Base>
 <style>
   .missions { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .missions li { display: flex; }
+  .mission { display: flex; flex-direction: column; width: 100%; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
+  .mission:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(130,53,40,.4); color: inherit; }
+  .mission p { flex: 1; }
+  .suite { margin-top: 1rem; color: var(--terre); font-weight: 600; font-size: 1rem; }
+  .mission:hover .suite { text-decoration: underline; text-underline-offset: 3px; }
   .num { font-family: var(--serif); font-size: 2.2rem; color: var(--or); line-height: 1; display: block; margin-bottom: .4rem; }
 </style>

@@ -1,0 +1,44 @@
+---
+// Les différentes façons de joindre l'équipe (page « Accompagner les patients »).
+// Coordonnées dans src/config.ts (email, telephone, lieu).
+import { SITE } from '../config';
+---
+<section class="joindre" aria-labelledby="joindre-titre">
+  <h2 id="joindre-titre">Une question ? Quatre façons de nous joindre</h2>
+  <div class="cartes">
+    <div class="carte">
+      <span class="surtitre">Messagerie sécurisée</span>
+      <h3>Instamed</h3>
+      <p>Si l'équipe vous y a invité, envoyez vos questions et vos documents médicaux (ordonnances, résultats, comptes rendus) en toute confidentialité.</p>
+    </div>
+    <div class="carte">
+      <span class="surtitre">Courriel</span>
+      <h3><a href={`mailto:${SITE.email}`}>Nous écrire</a></h3>
+      <p>Pour les questions pratiques : rendez-vous, ateliers, soins de support. Ne joignez jamais de document médical à un courriel classique.</p>
+    </div>
+    <div class="carte">
+      <span class="surtitre">Téléphone</span>
+      {SITE.telephone
+        ? <h3><a href={`tel:${SITE.telephone.replace(/\s/g, '')}`}>{SITE.telephone}</a></h3>
+        : <h3>Bientôt disponible</h3>}
+      <p>Pour une question qui ne peut pas attendre, un effet secondaire ou un rendez-vous à déplacer.</p>
+    </div>
+    <div class="carte">
+      <span class="surtitre">Sur place</span>
+      <h3>Au centre</h3>
+      <p>Lors de vos séances ou de vos consultations, l'équipe prend le temps de vous répondre.<br /><small>{SITE.lieu.adresse}, {SITE.lieu.ville}</small></p>
+    </div>
+  </div>
+  <p class="urgence">En cas d'urgence vitale, appelez le <strong>15</strong> ou le <strong>112</strong>.</p>
+</section>
+
+<style>
+  .joindre { padding: 0 0 1rem; }
+  .joindre h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+  .cartes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 1.2rem; }
+  .carte { padding: 1.3rem 1.4rem; }
+  .carte h3 { font-size: 1.35rem; }
+  .carte p { font-size: 1rem; }
+  .carte small { color: var(--gris); }
+  .urgence { margin-top: 1rem; font-size: 1rem; color: var(--gris); }
+</style>

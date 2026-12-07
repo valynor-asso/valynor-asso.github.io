@@ -2,15 +2,7 @@
 // Ne jamais ajouter ici : adresses personnelles, échanges avec les laboratoires,
 // documents financiers internes.
 
-export const MISSIONS = [
-  { titre: 'Accompagner les patients', texte: "Tout au long du parcours de soins, et après la rémission." },
-  { titre: 'Soutenir les proches', texte: "Soutien psychologique, notamment pour les enfants et adolescents, réunions d'information, éducation thérapeutique et explications accessibles sur les traitements." },
-  { titre: 'Proposer des soins de support', texte: 'Psychologie, diététique, art-thérapie, activité physique adaptée, socio-esthétique.' },
-  { titre: 'Préserver la vie professionnelle', texte: "Conseil juridique (arrêt de travail, reprise, aménagement de poste) et sensibilisation des entreprises au retour à l'emploi." },
-  { titre: 'Soigner près de chez soi', texte: "Faciliter l'accès aux consultations et prises en charge spécialisées en cancérologie à proximité." },
-  { titre: 'Former les soignants', texte: 'Enseignement et formation continue des professionnels, médicaux et non médicaux.' },
-  { titre: 'Relier la ville et l’hôpital', texte: 'Une meilleure coordination pour un parcours de soins plus fluide.' },
-];
+// Les missions sont dans src/content/missions/ (une page fille par mission).
 
 // Noms à confirmer avant publication (passer `publier` à true)
 export const BUREAU = {

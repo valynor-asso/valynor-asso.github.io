@@ -20,6 +20,9 @@ export const SITE = {
   // Adresse de contact publique (À CONFIRMER avant mise en ligne)
   email: 'infirmierert.sgl@gmail.com',
 
+  // Téléphone public de l'association ou du centre (À CONFIRMER), ex. '01 23 45 67 89'
+  telephone: '',
+
   // Lien vers l'outil de prise de rendez-vous (Doctolib, Calendly…)
   lienReservation: '',
 

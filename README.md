@@ -19,6 +19,7 @@ Aucun cookie, aucun traceur, aucune base de données.
 | Réglage | Quoi mettre |
 |---|---|
 | `email` | Adresse de contact publique (à confirmer) |
+| `telephone` | Numéro de téléphone public (page « Accompagner les patients ») |
 | `lienReservation` | Lien de l'outil de prise de rendez-vous |
 | `feuilleGoogle` | Identifiant de la feuille Google Sheets (voir § 3) |
 | `helloasso` | Adresse du formulaire de don HelloAsso |
@@ -34,6 +35,7 @@ Le site lit en direct une feuille Google Sheets (identifiant dans `feuilleGoogle
 | Planning | Le planning de la page Rendez-vous (Date, Horaire, Activité, Intervenant, Places restantes) |
 | Vidéos | La page Conférences (Date, Titre, Intervenants, Lien YouTube, Résumé) |
 | Infos | « Planning mis à jour le », et le bandeau d'annonce affiché en haut de toutes les pages |
+| Annuaire | Les professionnels de santé de l'annuaire, page « Soigner près de chez soi » (Catégorie, Nom, Profession ou spécialité, Adresse, Commune, Téléphone, Courriel, Site web, Précisions). Uniquement des professionnels qui ont donné leur accord. |
 
 Ne pas renommer les onglets ni les titres de colonnes. ⚠️ La feuille est lisible par toute personne qui a son lien : **jamais de nom de patient, d'information médicale ni de liste d'inscrits.**
 
@@ -41,6 +43,8 @@ Ne pas renommer les onglets ni les titres de colonnes. ⚠️ La feuille est lis
 
 - **Un article** : dupliquer un fichier de `src/content/actualites/`, changer le nom, le titre, la date et le résumé, écrire le texte (format Markdown). `brouillon: true` pour ne pas le publier.
 - **Une vidéo** : la mettre sur YouTube (éventuellement en « non répertoriée »), puis ajouter une ligne dans l'onglet Vidéos de la feuille avec son adresse. Les vidéos ne se chargent qu'au clic, sans cookie.
+- **Les missions** : une page par mission (`/association/<nom-du-fichier>/`), texte dans `src/content/missions/`. Modifier le titre, le texte court (carte de la page L'association), le chapeau, les liens « Pour aller plus loin » et le corps de la page (Markdown). Le champ `numero` fixe l'ordre ; le nom du fichier donne l'adresse de la page. Le champ facultatif `bloc` ajoute un bloc à la page : `contact` (les façons de nous joindre) ou `annuaire`. Les questions fréquentes s'écrivent avec `<details><summary>Question</summary>…</details>`, les encadrés avec `<div class="astuce">…</div>`.
+- **L'annuaire** : les structures (DAC, Ligue, MDPH…) sont dans `src/data/annuaire.ts` (coordonnées à revérifier chaque année) ; les professionnels de santé dans l'onglet Annuaire de la feuille.
 - **Les soins de support** : `src/data/association.ts` (liste `SOINS`), à aligner sur les activités réellement financées.
 - **Le bureau** : `src/data/association.ts`, passer `publier: true` une fois les noms validés.
 - **Le logo** : `public/logo.webp` (emblème rond détouré) et `public/logo-complet.jpg` (avec le nom, utilisé pour les partages sur les réseaux sociaux).
