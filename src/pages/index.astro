@@ -33,7 +33,7 @@ const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 
       <h2>Des soins pour la personne, pas seulement pour la maladie</h2>
       <div class="grille" style="margin-top:2rem">
         {SOINS.slice(0, 6).map((s) => (
-          <a class="carte carte-lien" href={`/soins-de-support/#${s.id}`}>
+          <a class="carte carte-lien" href={s.href}>
             <span class="icone"><Feuille /></span>
             <h3>{s.titre}</h3>
             <p>{s.texte}</p>

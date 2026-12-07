@@ -28,6 +28,8 @@ Certains de ces soins ne sont pas pris en charge par l'Assurance maladie lorsqu'
 
 **À savoir** : il n'est pas nécessaire d'« aller mal » pour consulter. Un ou deux entretiens suffisent parfois à faire le point.
 
+
+[Rationnel scientifique, bénéfices attendus et questions fréquentes →](/soins-de-support/psychologie/)
 ## Diététique
 
 **Pour qui ?** Les patients dont l'alimentation est perturbée par la maladie ou les traitements : perte d'appétit, nausées, difficultés à avaler, troubles digestifs, perte ou prise de poids.
@@ -36,6 +38,8 @@ Certains de ces soins ne sont pas pris en charge par l'Assurance maladie lorsqu'
 
 **À savoir** : perdre du poids pendant un cancer n'est jamais anodin, même si l'on était en surpoids. Les régimes restrictifs et le jeûne sont déconseillés sans avis médical.
 
+
+[Rationnel scientifique, bénéfices attendus et questions fréquentes →](/soins-de-support/dietetique/)
 ## Activité physique adaptée
 
 **Pour qui ?** Tous les patients, pendant et après les traitements, quelle que soit leur condition physique de départ.
@@ -44,6 +48,8 @@ Certains de ces soins ne sont pas pris en charge par l'Assurance maladie lorsqu'
 
 **À savoir** : l'activité physique est l'un des moyens les plus efficaces pour réduire la fatigue liée au cancer. Elle améliore aussi le moral, le sommeil et la tolérance des traitements.
 
+
+[Rationnel scientifique, bénéfices attendus et questions fréquentes →](/soins-de-support/activite-physique/)
 ## Art-thérapie
 
 **Pour qui ?** Toute personne qui souhaite exprimer autrement ce qu'elle vit, sans aucune compétence artistique.
@@ -52,6 +58,8 @@ Certains de ces soins ne sont pas pris en charge par l'Assurance maladie lorsqu'
 
 **À savoir** : beaucoup de participants y trouvent aussi un moment de détente et de rencontre avec d'autres personnes qui vivent la même chose.
 
+
+[Rationnel scientifique, bénéfices attendus et questions fréquentes →](/soins-de-support/art-therapie/)
 ## Socio-esthétique
 
 **Pour qui ?** Les patients qui vivent des changements physiques liés aux traitements : peau sèche ou irritée, perte des cheveux, des cils ou des sourcils, ongles fragilisés, cicatrices.
@@ -60,6 +68,8 @@ Certains de ces soins ne sont pas pris en charge par l'Assurance maladie lorsqu'
 
 **À savoir** : sur une peau en cours d'irradiation, seuls les soins validés par l'équipe de radiothérapie sont possibles. La socio-esthéticienne travaille en lien avec elle.
 
+
+[Rationnel scientifique, bénéfices attendus et questions fréquentes →](/soins-de-support/socio-esthetique/)
 ## Accompagnement social et droits
 
 **Pour qui ?** Les patients et les proches confrontés à des difficultés financières, administratives ou professionnelles.

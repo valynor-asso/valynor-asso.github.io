@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Feuille from '../../components/Feuille.astro';
 import NousJoindre from '../../components/NousJoindre.astro';
 import Annuaire from '../../components/Annuaire.astro';
+import '../../styles/page-fille.css';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -26,6 +27,7 @@ if (mission.data.bloc === 'annuaire') sommaire.push({ depth: 2, slug: 'annuaire'
 const num = (n: number) => String(n).padStart(2, '0');
 ---
 <Base titre={mission.data.titre} description={mission.data.chapeau}>
+  <div class="page-fille">
   <section class="haut">
     <div class="etroit">
       <nav class="fil" aria-label="Fil d'Ariane">
@@ -114,63 +116,5 @@ const num = (n: number) => String(n).padStart(2, '0');
       <a href="/dons/" class="bouton">Faire un don</a>
     </div>
   </section>
+  </div>
 </Base>
-
-<style>
-  .haut { padding-bottom: 1rem; }
-  .corps { padding-top: 1.5rem; }
-  .fil { font-size: .95rem; color: var(--gris); margin-bottom: 1.5rem; }
-  .fil a { color: var(--gris); }
-  .fil a:hover { color: var(--terre); }
-  h1 { display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; }
-  .num { color: var(--or); font-size: .8em; }
-  .prose :global(h2:first-child) { margin-top: 0; }
-  .prose :global(h2), .prose :global(h3) { scroll-margin-top: 96px; }
-  .prose :global(h3) { margin-top: 1.6em; }
-  .prose :global(details) { background: #fff; border: 1px solid #ece6dc; border-radius: 14px; margin: .6rem 0; padding: 0 1.2rem; }
-  .prose :global(summary) { cursor: pointer; font-weight: 600; padding: .9rem 0; list-style: none; display: flex; justify-content: space-between; gap: 1rem; color: var(--encre); }
-  .prose :global(summary::-webkit-details-marker) { display: none; }
-  .prose :global(summary::after) { content: '+'; font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: var(--or); }
-  .prose :global(details[open] summary::after) { content: '–'; }
-  .prose :global(details[open] summary) { color: var(--terre); }
-  .prose :global(details > :not(summary)) { font-size: 1.05rem; }
-  .prose :global(details[open]) { padding-bottom: .4rem; }
-  .prose :global(.astuce) { background: var(--sauge-clair); border-radius: 14px; padding: 1rem 1.3rem; margin: 1.4rem 0; font-size: 1.05rem; }
-  .prose :global(.astuce p:last-child) { margin-bottom: 0; }
-  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 1.2rem 0; background: #fff; border-radius: 14px; overflow: hidden; }
-  .prose :global(th), .prose :global(td) { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid #ece6dc; vertical-align: top; }
-  .prose :global(th) { background: var(--sauge-clair); font-weight: 600; }
-  @media (max-width: 640px) { .prose :global(table) { display: block; overflow-x: auto; } }
-  .sommaire { margin-top: 1.5rem; }
-  .sommaire ul { list-style: none; padding: 0; margin: .3rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
-  .sommaire a { font-size: 1rem; }
-  .corps-annuaire { padding-top: 0; }
-  .prose :global(strong) { color: var(--terre-fonce); font-weight: 600; }
-  .liens { margin-top: 2rem; }
-  .carte-lien { text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
-  .carte-lien:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(130,53,40,.4); color: inherit; }
-  .carte-lien h3 { font-size: 1.35rem; }
-  .icone { display: block; margin-bottom: .4rem; }
-
-  .suite { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .suite .carte { padding: 1.3rem 1.6rem; }
-  .suite strong { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; color: var(--terre); line-height: 1.2; }
-  .suite .surtitre { margin-bottom: .2rem; }
-  .droite { text-align: right; }
-  @media (max-width: 640px) { .suite { grid-template-columns: 1fr; } .droite { text-align: left; } }
-
-  .toutes { margin-top: 2.5rem; }
-  .toutes ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-  .toutes a { display: inline-block; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid #e4dccf; background: #fff; text-decoration: none; color: var(--encre); font-size: 1rem; }
-  .toutes a:hover { border-color: var(--terre); color: var(--terre); }
-  .toutes a[aria-current='page'] { background: var(--terre); border-color: var(--terre); color: #fff; }
-  .petit-num { font-family: var(--serif); font-weight: 600; color: var(--or); margin-right: .2rem; }
-  .toutes a[aria-current='page'] .petit-num { color: #f3e6d6; }
-
-  .bandeau-don { background: var(--terre); color: #fff; }
-  .bandeau-don h2 { color: #fff; }
-  .bandeau-in { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-  .bandeau-in p { max-width: 60ch; margin: 0; opacity: .92; }
-  .bandeau-don .bouton { background: #fff; color: var(--terre); border-color: #fff; }
-  .bandeau-don .bouton:hover { background: var(--creme); }
-</style>

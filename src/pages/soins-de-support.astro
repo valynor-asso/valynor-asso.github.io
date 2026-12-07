@@ -14,10 +14,14 @@ import { SOINS } from '../data/association';
   <section class="fond-sauge">
     <div class="conteneur liste">
       {SOINS.map((s) => (
-        <article id={s.id} class="carte soin">
+        <a id={s.id} class="carte soin" href={s.href}>
           <span class="icone"><Feuille taille={48} /></span>
-          <div><h2>{s.titre}</h2><p>{s.texte}</p></div>
-        </article>
+          <div>
+            <h2>{s.titre}</h2>
+            <p>{s.texte}</p>
+            <span class="suite-lien">{s.id === 'droits' ? 'Vos droits, questions fréquentes' : 'Rationnel scientifique, bénéfices, questions fréquentes'} <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
       ))}
     </div>
   </section>
@@ -33,5 +37,9 @@ import { SOINS } from '../data/association';
   .liste { display: grid; gap: 1.2rem; }
   .soin { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; align-items: start; scroll-margin-top: 100px; }
   .soin h2 { font-size: 1.8rem; }
+  a.soin { text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
+  a.soin:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(130,53,40,.4); color: inherit; }
+  .suite-lien { display: inline-block; margin-top: .6rem; color: var(--terre); font-weight: 600; font-size: 1rem; }
+  a.soin:hover .suite-lien { text-decoration: underline; text-underline-offset: 3px; }
   .icone { font-size: 2.4rem; color: var(--or); line-height: 1; }
 </style>
